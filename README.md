@@ -8,7 +8,7 @@
 </table>
 
 ### ⚡ CURRENT STAGE: my contributions
-<img src="https://raw.githubusercontent.com/gutolota/gutolota/output/stage.svg" alt="Yellow buster shots blasting my contribution graph" width="100%">
+<img src="https://raw.githubusercontent.com/gutolota/gutolota/output/stage.svg?v=3" alt="Yellow buster shots blasting my contribution graph" width="100%">
 
 <img src="assets/hearts.svg" alt="Skills" width="620">
 
