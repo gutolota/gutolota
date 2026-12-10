@@ -14,6 +14,7 @@ def test_grid_levels():
 
 def test_svg_has_player_and_targets():
     svg = render_svg(weeks_to_grid(SAMPLE), total=3)
-    assert svg.startswith("<svg") and 'id="x"' in svg
+    assert svg.startswith("<svg")
+    assert svg.count('class="shot"') == 2
     assert svg.count('class="blk"') == 2
     assert "3 contributions" in svg

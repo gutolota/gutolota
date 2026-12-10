@@ -8,7 +8,7 @@
 </table>
 
 ### ⚡ CURRENT STAGE: my contributions
-<img src="https://raw.githubusercontent.com/gutolota/gutolota/output/stage.svg" alt="A blue armored hero dashes across my contribution graph" width="100%">
+<img src="https://raw.githubusercontent.com/gutolota/gutolota/output/stage.svg" alt="Yellow buster shots blasting my contribution graph" width="100%">
 
 <img src="assets/hearts.svg" alt="Skills" width="620">
 
@@ -17,5 +17,5 @@
 PhD student in Computer Science at UFRGS (Brazil), working on NLP, machine translation evaluation, graphs and HPC.
 Teaching assistant for INF01202 (Algorithms &amp; Programming in C).
 
-Powered by Mega Man X (every game except X7), Spider-Man and Hyrule. *With great compute comes great responsibility.*
+*With great compute comes great responsibility.*
 </details>

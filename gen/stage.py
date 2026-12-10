@@ -25,32 +25,35 @@ def _lvl(n):
     return 0 if n == 0 else 1 if n < 3 else 2 if n < 6 else 3
 
 
-def _player():
-    px = ["..BBBB..", ".BCCCCB.", ".BCKKCB.", "..BBBB..",
-          ".BBBBBBB", "BBBBBBCC", ".BB..BB.", "BB....BB"]
-    col = {"B": BLUE, "C": CYAN, "K": "#ffffff"}
-    return "".join(f'<rect x="{x*2.5}" y="{y*2.5}" width="2.5" height="2.5" fill="{col[p]}"/>'
-                   for y, r in enumerate(px) for x, p in enumerate(r) if p != ".")
+def _kt(*ts):
+    return ";".join(f"{min(max(t, 0), 1):.4f}" for t in ts)
 
 
 def render_svg(grid, total):
+    """Yellow buster 'lemon' shots fly in and blast each contribution block."""
     cols = max(c for c, _, _ in grid) + 1
     w, h = PAD * 2 + cols * C, PAD * 2 + 7 * C + 24
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
            f'<rect width="{w}" height="{h}" rx="8" fill="{DARK}"/>']
+    shots = []
+    fly = 0.025  # fraction of the loop a shot travels (0.5s)
     for c, r, n in grid:
         x, y = PAD + c * C, PAD + r * C
-        if n:
-            k = c / cols
-            out.append(f'<rect class="blk" x="{x}" y="{y}" width="9" height="9" rx="2" fill="{LV[_lvl(n)]}">'
-                       f'<animate attributeName="opacity" values="1;1;0.12;0.12" '
-                       f'keyTimes="0;{k:.3f};{min(k+0.01,1):.3f};1" dur="{DUR}s" repeatCount="indefinite"/></rect>')
-        else:
+        if not n:
             out.append(f'<rect x="{x}" y="{y}" width="9" height="9" rx="2" fill="{LV[0]}"/>')
-    out.append(f'<g id="x"><animateTransform attributeName="transform" type="translate" '
-               f'values="{PAD-24} {PAD+3*C-6};{w-PAD} {PAD+3*C-6}" dur="{DUR}s" repeatCount="indefinite"/>'
-               f'{_player()}<circle cx="25" cy="13" r="3" fill="{CYAN}">'
-               f'<animate attributeName="opacity" values="1;0;1" dur="0.4s" repeatCount="indefinite"/></circle></g>')
+            continue
+        k = 0.04 + 0.88 * (c + r / 7) / cols  # hit moment, sweeps left to right
+        a, b = k - fly, k
+        out.append(f'<rect class="blk" x="{x}" y="{y}" width="9" height="9" rx="2" fill="{LV[_lvl(n)]}">'
+                   f'<animate attributeName="fill" values="{LV[_lvl(n)]};{LV[_lvl(n)]};#ffffff;{LV[0]};{LV[0]}" '
+                   f'keyTimes="0;{_kt(b, b + .004, b + .02)};1" dur="{DUR}s" repeatCount="indefinite"/></rect>')
+        cy = y + 4.5
+        shots.append(f'<ellipse class="shot" cx="0" cy="{cy}" rx="3.6" ry="2.4" fill="#ffe14d" stroke="#fff6b0" stroke-width=".8" opacity="0">'
+                     f'<animate attributeName="cx" values="{x-90};{x-90};{x+4};{x+4}" keyTimes="0;{_kt(a, b)};1" dur="{DUR}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{_kt(a, a + .001, b, b + .001)};1" dur="{DUR}s" repeatCount="indefinite"/></ellipse>'
+                     f'<circle cx="{x+4.5}" cy="{cy}" r="0" fill="#ffd23f" stroke="#ffffff" stroke-width="1" opacity=".9">'
+                     f'<animate attributeName="r" values="0;0;8;0;0" keyTimes="0;{_kt(b, b + .008, b + .016)};1" dur="{DUR}s" repeatCount="indefinite"/></circle>')
+    out += shots
     out.append(f'<text x="{PAD}" y="{h-8}" fill="{CYAN}" font-family="monospace" font-size="11">'
                f'STAGE CLEAR: {total} contributions this year. READY?</text></svg>')
     return "".join(out)
