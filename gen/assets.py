@@ -10,13 +10,14 @@ ICONS = {  # 8x8 pixel icons, original
  "brain": ["..BBBB..",".BCBBCB.","BCBCCBCB","BBCBBCBB","BCBCCBCB",".BCBBCB.","..BBBB..","...BB..."],
  "tape":  ["BBBBBBBB","B.C..C.B","BCCCCCCB","BC.CC.CB","BCCCCCCB","B.C..C.B","BBBBBBBB","........"],
  "web":   ["C..C..C.",".C.C.C..","..CCC...","CCCKCCC.","..CCC...",".C.C.C..","C..C..C.","........"],
+ "licour": ["CCCCCCCC",".C..Y.C.",".CBBBBC.","..CBBC..","...CC...","...CC...","...CC...",".CCCCCC."],
  "tri":   ["...YY...","..YYYY..",".Y....Y.","YYYYYYYY","YY.YY.YY","Y..YY..Y","YYYYYYYY","........"],
 }
 COL = {"B": BL, "C": CY, "K": "#ffffff", "R": RED, "Y": "#f5c542"}
 SLOTS = [("LINKED MAVERICK", "link", "LinkedIn"), ("LATTES LANCER", "cv", "Lattes CV"),
          ("ORCID OWL", "owl", "ORCID"), ("VATICAN BENCH", "book", "MT benchmark"),
          ("OBSIDIAN BRAIN", "brain", "agent skills"), ("TURING PLAYGROUND", "tape", "teaching ToC"),
-         ("WEB-HEAD COMPLEXITY", "web", "complexity eval"), ("HYRULE TRAJECTORY", "tri", "trajectory data")]
+         ("WEB-HEAD COMPLEXITY", "web", "complexity eval"), ("LICOUR", "licour", "Windows games on macOS")]
 SKILLS = [("Python", 5), ("PyTorch / HF", 5), ("NLP / LLM eval", 5), ("LaTeX", 5),
           ("C / C++", 4), ("Graphs / KG", 4), ("CUDA / Slurm", 3)]
 
