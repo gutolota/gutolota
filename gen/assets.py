@@ -81,7 +81,8 @@ def banner():
 if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
     for i, s in enumerate(SLOTS, 1):
-        open(f"assets/slot-{i}.svg", "w").write(slot(*s))
+        key = "licour" if s[1] == "licour" else str(i)
+        open(f"assets/slot-{key}.svg", "w").write(slot(*s))
     open("assets/press-start.svg", "w").write(press_start())
     open("assets/hearts.svg", "w").write(hearts())
     open("assets/banner.svg", "w").write(banner())
